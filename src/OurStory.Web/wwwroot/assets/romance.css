@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CC Our Story — 全站子页面浪漫鎏金统一增强层
+   CC Our Story — 全站子页面 3D 浪漫鎏金统一增强层
    覆盖：点点滴滴、心有灵犀、纪念日、花信如期、心意商城与登录页
    ========================================================================== */
 
@@ -60,24 +60,49 @@
     letter-spacing: .28em;
 }
 
-/* 通用晶透卡片升级 */
+/* 通用 3D 磁吸晶透卡片升级 */
+.post-grid,
+.history-list {
+    perspective: 1200px;
+}
+
 .post-card,
 .today-card,
 .history-card,
 .memory-today-panel,
 .shop-help {
+    position: relative;
     border-color: var(--glass-border);
     box-shadow: var(--shadow-sm), var(--glass-highlight);
     -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
-    transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease, border-color .3s ease;
+    transform-style: preserve-3d;
+    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px));
+    will-change: transform;
+    transition: box-shadow .3s ease, border-color .3s ease;
+}
+
+.post-card::after,
+.history-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .32), transparent 65%);
+    opacity: var(--glare, 0);
+    transition: opacity .3s ease;
+    pointer-events: none;
+}
+
+:root[data-theme="dark"] .post-card::after,
+:root[data-theme="dark"] .history-card::after {
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(244, 178, 198, .14), transparent 65%);
 }
 
 .post-card:hover,
 .history-card:hover {
-    transform: translateY(-4px);
     border-color: var(--gold-line);
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 24px 52px rgba(96, 48, 76, .18);
 }
 
 .today-card,
@@ -103,11 +128,12 @@
     box-shadow: 0 16px 38px rgba(198, 68, 106, .34);
 }
 
-/* 登录页星河玫瑰氛围重构 */
+/* 登录页 3D 星河玫瑰悬浮卡片 */
 body.auth-page {
     background: var(--hero-bg);
     position: relative;
     overflow: hidden;
+    perspective: 1200px;
 }
 
 body.auth-page::before,
@@ -120,17 +146,17 @@ body.auth-page::after {
 }
 
 body.auth-page::before {
-    width: 480px;
-    height: 480px;
-    border: 1px dashed rgba(226, 109, 141, .2);
+    width: 520px;
+    height: 520px;
+    border: 1px dashed rgba(226, 109, 141, .22);
     left: -160px;
     top: -120px;
 }
 
 body.auth-page::after {
-    width: 560px;
-    height: 560px;
-    border: 1px solid rgba(201, 155, 94, .2);
+    width: 600px;
+    height: 600px;
+    border: 1px solid rgba(201, 155, 94, .22);
     right: -200px;
     bottom: -160px;
 }
@@ -139,22 +165,28 @@ body.auth-page .auth-card {
     border: 1px solid transparent;
     border-radius: 32px;
     background:
+        radial-gradient(360px circle at var(--mx, 50%) var(--my, 20%), rgba(255, 255, 255, .28), transparent 64%) padding-box,
         linear-gradient(var(--glass-bg-strong), var(--glass-bg)) padding-box,
         var(--grad-gilded-border) border-box;
     -webkit-backdrop-filter: blur(24px) saturate(160%);
     backdrop-filter: blur(24px) saturate(160%);
-    box-shadow: var(--shadow-lg), var(--glass-highlight), 0 0 60px rgba(226, 109, 141, .16);
+    box-shadow: var(--shadow-lg), var(--glass-highlight), 0 0 64px rgba(226, 109, 141, .18);
+    transform-style: preserve-3d;
+    transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px));
+    will-change: transform;
 }
 
 body.auth-page .auth-mark {
     background: var(--grad-rose-gold);
     color: #fff;
     box-shadow: var(--glow-rose);
+    transform: translateZ(24px);
 }
 
 body.auth-page .auth-eyebrow {
     color: var(--gold);
     letter-spacing: .28em;
+    transform: translateZ(14px);
 }
 
 body.auth-page .auth-card h1 {
@@ -162,6 +194,7 @@ body.auth-page .auth-card h1 {
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    transform: translateZ(20px);
 }
 
 body.auth-page .auth-card button[type="submit"] {
@@ -169,11 +202,12 @@ body.auth-page .auth-card button[type="submit"] {
     color: #fff;
     border-radius: 999px;
     box-shadow: var(--glow-rose);
+    transform: translateZ(16px);
     transition: transform .25s ease, filter .25s ease;
 }
 
 body.auth-page .auth-card button[type="submit"]:hover {
     background: var(--grad-rose-gold);
-    transform: translateY(-2px);
+    transform: translateZ(22px) translateY(-2px);
     filter: brightness(1.06);
 }

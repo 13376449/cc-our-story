@@ -1,4 +1,4 @@
-/* 通用基础：元素、图标、晶透导航、星河页脚与鎏金浮层 */
+/* 通用基础：元素、图标、晶透导航、星河页脚与 3D 鎏金浮层 */
 /* 2. 基础元素 ------------------------------------------------------------ */
 * { box-sizing: border-box }
 
@@ -28,7 +28,7 @@ img { max-width: 100%; display: block }
     border-radius: 8px;
 }
 
-/* 浪漫星尘与落樱氛围画布 */
+/* 3D 透视星河与落樱氛围画布 */
 .romance-canvas {
     position: fixed;
     inset: 0;
@@ -36,7 +36,7 @@ img { max-width: 100%; display: block }
     height: 100%;
     z-index: 1;
     pointer-events: none;
-    opacity: .88;
+    opacity: .92;
 }
 
 .site-nav,
@@ -96,7 +96,7 @@ main,
 
 .site-nav.is-scrolled {
     background: var(--nav-bg);
-    box-shadow: 0 1px 0 var(--line), 0 12px 32px rgba(90, 48, 72, .06);
+    box-shadow: 0 1px 0 var(--line), 0 14px 36px rgba(90, 48, 72, .08);
     -webkit-backdrop-filter: blur(20px) saturate(160%);
     backdrop-filter: blur(20px) saturate(160%);
 }
@@ -211,13 +211,12 @@ main,
     box-shadow: var(--shadow-md);
 }
 
-/* 配色按钮图标跟随选择状态 */
 .icon-sun, .icon-moon { display: none }
 :root[data-theme-mode="light"] .icon-auto, :root[data-theme-mode="dark"] .icon-auto { display: none }
 :root[data-theme-mode="light"] .icon-sun { display: block }
 :root[data-theme-mode="dark"] .icon-moon { display: block }
 
-/* 9. 星河页脚与鎏金浮层 --------------------------------------------------- */
+/* 9. 星河页脚与 3D 鎏金浮层 ----------------------------------------------- */
 .site-footer {
     min-height: 210px;
     padding: 46px max(24px, calc((100vw - 1120px)/2));
@@ -296,7 +295,7 @@ main,
 }
 
 .to-top[hidden] { display: none }
-.to-top:hover { transform: translateY(-4px); box-shadow: var(--glow-rose) }
+.to-top:hover { transform: translateY(-4px) scale(1.06); box-shadow: var(--glow-rose) }
 
 .feature-modal {
     position: fixed;
@@ -306,6 +305,7 @@ main,
     place-items: center;
     padding: 20px;
     background: var(--scrim);
+    perspective: 1100px;
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
 }
@@ -326,11 +326,12 @@ main,
     padding: 44px 38px 36px;
     box-shadow: var(--shadow-lg), var(--glow-rose);
     position: relative;
-    animation: modal-bloom .32s cubic-bezier(.22, 1, .36, 1);
+    transform-style: preserve-3d;
+    animation: modal-bloom-3d .42s cubic-bezier(.22, 1, .36, 1);
 }
 
-@keyframes modal-bloom {
-    from { opacity: 0; transform: translateY(14px) scale(.96) }
+@keyframes modal-bloom-3d {
+    from { opacity: 0; transform: translateY(24px) rotateX(14deg) scale(.92) }
     to { opacity: 1; transform: none }
 }
 
@@ -358,6 +359,7 @@ main,
     margin: auto;
     font-size: 27px;
     box-shadow: var(--glow-rose);
+    transform: translateZ(18px);
 }
 
 .modal-card > p {
@@ -433,10 +435,12 @@ p > .article-figure-frame { display: inline-block; width: auto; max-width: 100%;
 
 :root.has-js .article-figure-frame.is-failed:after { content: "这张图没能加载出来" }
 
+/* 3D 立体卷轴展开入场 */
 .will-reveal {
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity .65s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms), transform .65s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms);
+    transform: perspective(1100px) translateY(34px) rotateX(9deg) scale(.97);
+    transform-origin: center bottom;
+    transition: opacity .75s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms), transform .75s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms);
 }
 
 .will-reveal.is-visible { opacity: 1; transform: none }

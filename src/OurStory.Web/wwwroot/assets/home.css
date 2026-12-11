@@ -1,13 +1,14 @@
-/* 首页：星河主视觉、光环情侣头像、红宝石心动交互、晶透鎏金计时器与专属空间 */
+/* 首页：3D 星河立体舞台、倾斜行星星轨、浮雕红宝石心动、悬浮晶透计时器与 3D 磁吸卡片 */
 /* 5. 首页 ---------------------------------------------------------------- */
 .home-hero {
-    min-height: 850px;
+    min-height: 870px;
     position: relative;
     overflow: hidden;
     background: var(--hero-bg);
+    perspective: 1400px;
 }
 
-/* 双重缓慢流转的星轨光环 */
+/* 远景星轨光环 */
 .home-hero:before,
 .home-hero:after {
     content: "";
@@ -42,11 +43,66 @@
     z-index: 0;
     pointer-events: none;
     background:
-        radial-gradient(42% 38% at 50% 28%, rgba(247, 178, 198, .22), transparent 72%),
-        radial-gradient(36% 32% at 68% 42%, rgba(235, 203, 154, .18), transparent 72%),
-        radial-gradient(36% 32% at 32% 46%, rgba(196, 164, 232, .16), transparent 72%);
+        radial-gradient(42% 38% at 50% 28%, rgba(247, 178, 198, .24), transparent 72%),
+        radial-gradient(36% 32% at 68% 42%, rgba(235, 203, 154, .2), transparent 72%),
+        radial-gradient(36% 32% at 32% 46%, rgba(196, 164, 232, .18), transparent 72%);
     filter: blur(28px);
     animation: aurora-breathe 14s ease-in-out infinite alternate;
+}
+
+/* 3D 倾斜交叉行星星轨环（随鼠标视差响应） */
+.hero-3d-rings {
+    position: absolute;
+    left: 50%;
+    top: 390px;
+    width: min(880px, 94vw);
+    height: min(880px, 94vw);
+    transform: translate(-50%, -50%) rotateX(calc(68deg + var(--hero-rx, 0deg))) rotateY(calc(-10deg + var(--hero-ry, 0deg)));
+    transform-style: preserve-3d;
+    pointer-events: none;
+    z-index: 1;
+    transition: transform .18s ease-out;
+}
+
+.ring-3d {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    transform-style: preserve-3d;
+}
+
+.ring-3d-a {
+    border: 1.5px solid rgba(226, 109, 141, .3);
+    box-shadow: 0 0 28px rgba(226, 109, 141, .18), inset 0 0 24px rgba(235, 207, 160, .14);
+    animation: ring-orbit-a 34s linear infinite;
+}
+
+.ring-3d-b {
+    inset: 11%;
+    border: 1px dashed rgba(201, 155, 94, .38);
+    box-shadow: 0 0 22px rgba(201, 155, 94, .16);
+    transform: rotateY(28deg) rotateX(-16deg);
+    animation: ring-orbit-b 46s linear infinite;
+}
+
+.ring-star {
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0%, #f5d096 45%, rgba(226, 109, 141, 0) 100%);
+    box-shadow: 0 0 16px 4px rgba(245, 208, 150, .75), 0 0 28px 6px rgba(226, 109, 141, .45);
+}
+
+.ring-3d-b .ring-star {
+    top: auto;
+    bottom: -4px;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
 }
 
 .hero-orbit-center {
@@ -57,29 +113,19 @@
     height: min(820px, 92vw);
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    border: 1px solid rgba(201, 155, 94, .12);
+    border: 1px solid rgba(201, 155, 94, .1);
     pointer-events: none;
     z-index: 0;
-}
-
-.hero-orbit-center::before {
-    content: "✦";
-    position: absolute;
-    top: -7px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: var(--gold);
-    font-size: 11px;
-    opacity: .65;
 }
 
 .hero-content {
     max-width: 1080px;
     margin: auto;
-    padding: 158px 20px 104px;
+    padding: 158px 20px 108px;
     text-align: center;
     position: relative;
     z-index: 2;
+    transform-style: preserve-3d;
 }
 
 .kicker {
@@ -93,7 +139,7 @@
     background: var(--glass-bg);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-sm), var(--glass-highlight);
     font: 600 9.5px var(--sans);
     letter-spacing: .28em;
     color: var(--gold);
@@ -112,7 +158,7 @@
     margin: 24px 0 16px;
     font-weight: 400;
     line-height: 1.12;
-    text-shadow: 0 12px 34px rgba(188, 69, 104, .09);
+    text-shadow: 0 14px 36px rgba(188, 69, 104, .12);
 }
 
 .home-hero h1 span {
@@ -135,7 +181,7 @@
     line-height: 1.8;
 }
 
-/* 情侣主舞台 */
+/* 3D 情侣主舞台 */
 .couple {
     position: relative;
     display: flex;
@@ -143,6 +189,8 @@
     align-items: center;
     gap: 72px;
     margin: 62px auto 52px;
+    perspective: 1100px;
+    transform-style: preserve-3d;
 }
 
 .couple-constellation {
@@ -151,10 +199,10 @@
     top: 50%;
     width: min(520px, 72vw);
     height: 96px;
-    transform: translate(-50%, -56%);
+    transform: translate(-50%, -56%) translateZ(-24px);
     pointer-events: none;
     z-index: 0;
-    opacity: .68;
+    opacity: .72;
 }
 
 .couple-constellation path {
@@ -174,10 +222,12 @@
     gap: 22px;
     text-align: left;
     min-width: 296px;
+    transform-style: preserve-3d;
 }
 
 .person-right { flex-direction: row-reverse; text-align: right }
 
+/* 3D 浮雕双环头像徽章 */
 .avatar {
     flex: 0 0 124px;
     width: 124px;
@@ -187,19 +237,35 @@
     place-items: center;
     position: relative;
     overflow: hidden;
+    transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px));
+    transform-style: preserve-3d;
+    will-change: transform;
     box-shadow:
         0 0 0 4px var(--surface),
         0 0 0 6px var(--gold-line),
-        0 20px 44px rgba(188, 69, 104, .22);
-    transition: transform .4s cubic-bezier(.22, 1, .36, 1), box-shadow .4s ease;
+        0 16px 32px rgba(188, 69, 104, .22),
+        0 26px 52px rgba(58, 30, 48, .14);
+    transition: box-shadow .35s ease;
+}
+
+.avatar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at var(--mx, 30%) var(--my, 25%), rgba(255, 255, 255, .42), transparent 62%);
+    opacity: var(--glare, 0);
+    transition: opacity .25s ease;
+    pointer-events: none;
+    z-index: 2;
 }
 
 .person:hover .avatar {
-    transform: translateY(-4px) scale(1.03);
     box-shadow:
         0 0 0 4px var(--surface),
-        0 0 0 7px rgba(226, 109, 141, .45),
-        0 24px 52px rgba(188, 69, 104, .3);
+        0 0 0 7px rgba(226, 109, 141, .5),
+        0 24px 48px rgba(188, 69, 104, .32),
+        0 34px 66px rgba(58, 30, 48, .18);
 }
 
 .avatar:after {
@@ -207,12 +273,13 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    box-shadow: inset 0 0 0 6px rgba(255, 255, 255, .45);
+    box-shadow: inset 0 2px 10px rgba(255, 255, 255, .52), inset 0 -6px 14px rgba(84, 34, 58, .22);
     pointer-events: none;
+    z-index: 3;
 }
 
 .avatar img { width: 100%; height: 100%; object-fit: cover }
-.avatar span { font-family: var(--serif); color: #fff; font-size: 38px; text-shadow: 0 4px 16px rgba(0, 0, 0, .18) }
+.avatar span { font-family: var(--serif); color: #fff; font-size: 38px; text-shadow: 0 6px 18px rgba(0, 0, 0, .24) }
 .avatar-boy { background: linear-gradient(145deg, #6d85a6 0%, #99b2cc 55%, #d9c8c4 100%) }
 .avatar-girl { background: linear-gradient(145deg, #d8708e 0%, #eba4b2 55%, #f5d3b3 100%) }
 
@@ -238,59 +305,73 @@
     line-height: 1.6;
 }
 
-/* 中央红宝石心动徽章 */
+/* 3D 红宝石立体心动徽章 */
 .love-mark {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     display: flex;
-    flex: 0 0 108px;
-    width: 108px;
+    flex: 0 0 112px;
+    width: 112px;
     flex-direction: column;
     align-items: center;
     gap: 10px;
+    perspective: 700px;
+    transform-style: preserve-3d;
 }
 
 .heart {
     position: relative;
-    width: 80px;
-    height: 80px;
+    width: 82px;
+    height: 82px;
     border: 0;
     padding: 0;
     border-radius: 50%;
     display: grid;
     place-items: center;
-    background: var(--grad-rose-gold);
+    background: radial-gradient(circle at 32% 28%, #ffc6d5 0%, #e46e8f 42%, #b63d62 100%);
     color: #fff;
-    font-size: 32px;
+    font-size: 33px;
+    transform-style: preserve-3d;
+    transform: translateZ(16px);
     box-shadow:
-        0 0 0 6px rgba(255, 255, 255, .52),
-        0 0 0 11px rgba(226, 109, 141, .16),
-        0 18px 42px rgba(198, 68, 106, .38);
+        inset 0 3px 8px rgba(255, 255, 255, .55),
+        inset 0 -8px 16px rgba(120, 22, 52, .38),
+        0 6px 0 rgba(176, 56, 92, .45),
+        0 0 0 6px rgba(255, 255, 255, .54),
+        0 0 0 12px rgba(226, 109, 141, .16),
+        0 22px 46px rgba(198, 68, 106, .42);
     overflow: visible;
-    transition: transform .25s cubic-bezier(.22, 1, .36, 1), box-shadow .25s ease;
+    transition: transform .22s cubic-bezier(.22, 1, .36, 1), box-shadow .22s ease;
 }
 
 :root[data-theme="dark"] .heart {
     box-shadow:
+        inset 0 3px 8px rgba(255, 232, 240, .42),
+        inset 0 -8px 16px rgba(88, 16, 40, .55),
+        0 6px 0 rgba(145, 42, 76, .6),
         0 0 0 6px rgba(34, 24, 42, .85),
-        0 0 0 11px rgba(244, 147, 173, .2),
-        0 18px 46px rgba(244, 147, 173, .36);
+        0 0 0 12px rgba(244, 147, 173, .22),
+        0 22px 50px rgba(244, 147, 173, .4);
 }
 
+/* 倾斜 3D 星环绕心旋转 */
 .heart::before {
     content: "";
     position: absolute;
-    inset: -14px;
+    inset: -16px;
     border-radius: 50%;
-    border: 1px solid rgba(226, 109, 141, .36);
-    animation: heart-halo 2.6s ease-out infinite;
+    border: 1.5px solid rgba(235, 207, 160, .62);
+    box-shadow: 0 0 16px rgba(226, 109, 141, .32);
+    transform: rotateX(68deg) rotateY(-12deg);
+    animation: heart-orbit-3d 6s linear infinite;
     pointer-events: none;
 }
 
 .heart > .icon {
     fill: currentColor;
     stroke-width: 1.4px;
-    filter: drop-shadow(0 3px 8px rgba(145, 28, 66, .32));
+    transform: translateZ(16px);
+    filter: drop-shadow(0 6px 10px rgba(130, 22, 56, .38));
     animation: pulse 2s ease-in-out infinite;
     transform-origin: center;
 }
@@ -303,11 +384,24 @@
 
 button.heart { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
 button.heart:hover {
-    transform: scale(1.06);
+    transform: translateZ(24px) scale(1.07);
     box-shadow:
+        inset 0 3px 10px rgba(255, 255, 255, .65),
+        inset 0 -8px 16px rgba(120, 22, 52, .4),
+        0 8px 0 rgba(176, 56, 92, .42),
         0 0 0 7px rgba(255, 255, 255, .64),
-        0 0 0 14px rgba(226, 109, 141, .24),
-        0 22px 50px rgba(198, 68, 106, .48);
+        0 0 0 15px rgba(226, 109, 141, .24),
+        0 28px 58px rgba(198, 68, 106, .52);
+}
+
+button.heart:active {
+    transform: translateZ(6px) translateY(3px) scale(.96);
+    box-shadow:
+        inset 0 2px 6px rgba(255, 255, 255, .4),
+        inset 0 -4px 10px rgba(120, 22, 52, .4),
+        0 2px 0 rgba(176, 56, 92, .5),
+        0 0 0 6px rgba(255, 255, 255, .5),
+        0 12px 28px rgba(198, 68, 106, .38);
 }
 
 button.heart:focus-visible { outline: 2px solid var(--pink); outline-offset: 8px }
@@ -318,6 +412,7 @@ button.heart.is-capped {
     color: var(--pink-dark);
     background: var(--pink-softer);
     animation: none;
+    transform: none;
     box-shadow: inset 0 0 0 1px var(--line-strong), var(--shadow-sm);
     opacity: .72;
 }
@@ -338,24 +433,34 @@ button.heart.is-capped > .icon { opacity: 1 }
 
 .heart.is-beating > .icon { animation: heart-tap var(--beat-duration, .45s) ease-out }
 
-/* 额外扩散光波 */
+/* 3D 双层扩散光波（平面 + 3D 倾斜环） */
 .heart-ripple {
     position: absolute;
     left: 50%;
-    top: 40px;
-    width: 82px;
-    height: 82px;
+    top: 41px;
+    width: 84px;
+    height: 84px;
     border-radius: 50%;
-    border: 1.5px solid rgba(235, 196, 144, .75);
-    box-shadow: 0 0 18px rgba(226, 109, 141, .45);
+    border: 1.5px solid rgba(235, 196, 144, .82);
+    box-shadow: 0 0 20px rgba(226, 109, 141, .48);
     transform: translate(-50%, -50%) scale(.9);
     pointer-events: none;
-    animation: heart-ripple-out .9s cubic-bezier(.16, 1, .3, 1) forwards;
+    animation: heart-ripple-out .95s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+.heart-ripple.is-tilted {
+    border-color: rgba(247, 173, 192, .85);
+    animation: heart-ripple-3d 1.05s cubic-bezier(.16, 1, .3, 1) forwards;
 }
 
 @keyframes heart-ripple-out {
-    0% { opacity: .9; transform: translate(-50%, -50%) scale(.85) }
-    100% { opacity: 0; transform: translate(-50%, -50%) scale(2.15) }
+    0% { opacity: .92; transform: translate(-50%, -50%) scale(.85) }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(2.25) }
+}
+
+@keyframes heart-ripple-3d {
+    0% { opacity: .9; transform: translate(-50%, -50%) rotateX(68deg) scale(.85) }
+    100% { opacity: 0; transform: translate(-50%, -50%) rotateX(68deg) scale(2.6) }
 }
 
 .heart-spark {
@@ -374,7 +479,7 @@ button.heart.is-capped > .icon { opacity: 1 }
 .heart-feedback {
     position: absolute;
     z-index: 4;
-    top: -42px;
+    top: -46px;
     left: 50%;
     max-width: min(280px, calc(100vw - 28px));
     padding: 7px 14px;
@@ -432,21 +537,36 @@ button.heart.is-capped > .icon { opacity: 1 }
 .miss-count strong.is-bumped, .guest-count strong.is-bumped,
 .board-grid strong.is-bumped { animation: count-bump var(--bump-duration, .38s) ease-out }
 
-/* 晶透鎏金相伴计时器面板 */
+/* 3D 悬浮晶透鎏金相伴计时器面板 */
 .together {
     width: min(740px, 100%);
     margin: auto;
-    padding: 30px 36px 28px;
+    padding: 32px 38px 28px;
     position: relative;
     isolation: isolate;
     border: 1px solid transparent;
     border-radius: 30px;
     background:
+        radial-gradient(420px circle at var(--mx, 50%) var(--my, 20%), rgba(255, 255, 255, .28), transparent 65%) padding-box,
         linear-gradient(var(--glass-bg-strong), var(--glass-bg)) padding-box,
         var(--grad-gilded-border) border-box;
     -webkit-backdrop-filter: blur(24px) saturate(165%);
     backdrop-filter: blur(24px) saturate(165%);
-    box-shadow: var(--shadow-md), var(--glass-highlight), 0 0 60px rgba(226, 109, 141, .11);
+    box-shadow:
+        var(--shadow-md),
+        var(--glass-highlight),
+        0 24px 64px rgba(108, 48, 84, .14),
+        0 0 60px rgba(226, 109, 141, .12);
+    transform-style: preserve-3d;
+    transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px));
+    will-change: transform;
+}
+
+:root[data-theme="dark"] .together {
+    background:
+        radial-gradient(420px circle at var(--mx, 50%) var(--my, 20%), rgba(244, 178, 198, .12), transparent 65%) padding-box,
+        linear-gradient(var(--glass-bg-strong), var(--glass-bg)) padding-box,
+        var(--grad-gilded-border) border-box;
 }
 
 .together:before,
@@ -456,7 +576,8 @@ button.heart.is-capped > .icon { opacity: 1 }
     top: 18px;
     color: var(--gold);
     font-size: 11px;
-    opacity: .75;
+    opacity: .8;
+    transform: translateZ(14px);
 }
 
 .together:before { left: 22px }
@@ -472,11 +593,18 @@ button.heart.is-capped > .icon { opacity: 1 }
     color: var(--muted);
     margin: 0 0 18px;
     letter-spacing: .04em;
+    transform: translateZ(16px);
 }
 
 .together-letter .icon { color: var(--pink); fill: currentColor; stroke-width: 1.4px }
 
-.timer { display: flex; align-items: center; justify-content: center; gap: 18px }
+.timer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    transform: translateZ(26px);
+}
 .timer div { display: flex; align-items: baseline; gap: 6px }
 .timer strong {
     font-family: var(--serif);
@@ -488,13 +616,14 @@ button.heart.is-capped > .icon { opacity: 1 }
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    filter: drop-shadow(0 6px 14px rgba(188, 69, 104, .18));
 }
 .timer span { font-size: 11px; color: var(--muted); letter-spacing: .06em }
 .timer b { font: 400 22px var(--serif); color: var(--gold); opacity: .75 }
-.together small { display: block; margin-top: 14px; font-size: 10.5px; color: var(--faint); letter-spacing: .12em }
+.together small { display: block; margin-top: 14px; font-size: 10.5px; color: var(--faint); letter-spacing: .12em; transform: translateZ(12px) }
 
 /* 心动珍藏看板 */
-.heart-board { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line) }
+.heart-board { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); transform-style: preserve-3d }
 
 .heart-board-label {
     display: flex;
@@ -511,6 +640,7 @@ button.heart.is-capped > .icon { opacity: 1 }
     font: 700 8px/1.4 var(--sans);
     letter-spacing: .2em;
     box-shadow: var(--shadow-sm);
+    transform: translateZ(18px);
 }
 
 .heart-board-label i { width: 4px; height: 4px; border-radius: 50%; background: var(--pink) }
@@ -524,12 +654,13 @@ button.heart.is-capped > .icon { opacity: 1 }
     margin: 0 0 16px;
     font-size: 12px;
     color: var(--muted);
+    transform: translateZ(12px);
 }
 
 .heart-board > p .icon { color: var(--pink); fill: currentColor; stroke-width: 1.4px }
 .heart-board b { font-weight: 500; color: var(--pink-dark) }
 
-.board-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px }
+.board-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; transform-style: preserve-3d }
 .board-grid div {
     display: flex;
     flex-direction: column;
@@ -541,12 +672,13 @@ button.heart.is-capped > .icon { opacity: 1 }
     background:
         linear-gradient(var(--surface-soft), var(--surface-soft)) padding-box,
         linear-gradient(145deg, rgba(226, 109, 141, .28), rgba(201, 155, 94, .24) 55%, rgba(188, 158, 228, .25)) border-box;
-    box-shadow: var(--glass-highlight);
+    box-shadow: var(--glass-highlight), 0 8px 18px rgba(80, 42, 66, .06);
+    transform: translateZ(14px);
     transition: transform .25s ease, box-shadow .25s ease;
 }
 
 .board-grid div:hover {
-    transform: translateY(-2px);
+    transform: translateZ(24px) translateY(-2px);
     box-shadow: var(--shadow-sm);
 }
 
@@ -602,12 +734,12 @@ button.heart.is-capped > .icon { opacity: 1 }
 
 .celebration-banner small { display: block; margin-top: 3px; color: #f2cf97; font: 700 8.5px/1.4 var(--sans); letter-spacing: .26em }
 
-/* 飘浮装饰微光 */
-.float { position: absolute; color: var(--pink); opacity: .28; z-index: 1; pointer-events: none }
-.float-one { font-size: 46px; left: 8%; top: 27%; animation: gentle-float 8s ease-in-out infinite }
-.float-two { font-size: 32px; right: 11%; top: 36%; color: var(--gold); opacity: .34; animation: gentle-float 10s ease-in-out 1.4s infinite }
-.float-three { font-size: 28px; right: 20%; bottom: 12%; animation: gentle-float 9s ease-in-out 2.5s infinite }
-.float .icon { stroke-width: 1.35px }
+/* 飘浮 3D 装饰微光 */
+.float { position: absolute; color: var(--pink); opacity: .3; z-index: 1; pointer-events: none }
+.float-one { font-size: 46px; left: 8%; top: 27%; animation: gentle-float-3d 8s ease-in-out infinite }
+.float-two { font-size: 32px; right: 11%; top: 36%; color: var(--gold); opacity: .38; animation: gentle-float-3d 10s ease-in-out 1.4s infinite }
+.float-three { font-size: 28px; right: 20%; bottom: 12%; animation: gentle-float-3d 9s ease-in-out 2.5s infinite }
+.float .icon { stroke-width: 1.35px; filter: drop-shadow(0 8px 16px rgba(226, 109, 141, .28)) }
 .float-one .icon { transform: rotate(-18deg) }
 .float-three .icon { transform: rotate(20deg) }
 
@@ -655,8 +787,13 @@ button.heart.is-capped > .icon { opacity: 1 }
 .section-more:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); border-color: var(--pink) }
 .section-more:hover .icon { transform: translateX(4px) }
 
-/* 宝石质感功能入口卡片 */
-.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px }
+/* 3D 磁吸宝石质感功能入口卡片 */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    perspective: 1200px;
+}
 
 .feature-card {
     display: block;
@@ -665,36 +802,42 @@ button.heart.is-capped > .icon { opacity: 1 }
     border-radius: 26px;
     padding: 28px;
     text-align: left;
-    min-height: 242px;
+    min-height: 246px;
     cursor: pointer;
     box-shadow: var(--shadow-sm), var(--glass-highlight);
-    transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease, border-color .35s ease;
+    transform-style: preserve-3d;
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px));
+    will-change: transform;
+    transition: box-shadow .35s ease, border-color .35s ease;
     position: relative;
     overflow: hidden;
 }
 
-/* 鼠标追踪浪漫流光高光 */
+/* 全息浪漫流光反射层 */
 .feature-card::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .42), transparent 68%);
-    opacity: 0;
-    transition: opacity .35s ease;
+    background:
+        radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .52), transparent 64%),
+        linear-gradient(125deg, rgba(255, 255, 255, .24) 0%, transparent 45%, rgba(235, 207, 160, .18) 100%);
+    opacity: var(--glare, 0);
+    transition: opacity .3s ease;
     pointer-events: none;
+    z-index: 2;
 }
 
 :root[data-theme="dark"] .feature-card::before {
-    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(244, 178, 198, .16), transparent 68%);
+    background:
+        radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(247, 178, 198, .22), transparent 64%),
+        linear-gradient(125deg, rgba(255, 232, 240, .09) 0%, transparent 45%, rgba(228, 190, 131, .12) 100%);
 }
-
-.feature-card:hover::before { opacity: 1 }
 
 .feature-card:after {
     content: "";
     position: absolute;
-    width: 148px;
-    height: 148px;
+    width: 156px;
+    height: 156px;
     border: 1px solid var(--card-ring);
     border-radius: 50%;
     right: -56px;
@@ -703,11 +846,13 @@ button.heart.is-capped > .icon { opacity: 1 }
     pointer-events: none;
 }
 
-.feature-card:hover:after { transform: scale(1.12) }
+.feature-card:hover:after { transform: scale(1.16) rotate(12deg) }
 
 .feature-card:hover {
-    transform: translateY(-7px);
-    box-shadow: var(--shadow-md), 0 0 0 1px var(--gold-line);
+    box-shadow:
+        0 26px 56px rgba(108, 56, 86, .2),
+        0 0 0 1px var(--gold-line),
+        var(--glass-highlight);
     border-color: var(--gold-line);
 }
 
@@ -718,7 +863,9 @@ button.heart.is-capped > .icon { opacity: 1 }
 .feature-card.lilac { background: var(--card-lilac) }
 .feature-card.gold { background: var(--card-gold) }
 
-.card-top, .card-bottom { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1 }
+.card-top, .card-bottom { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 3 }
+.card-top { transform: translateZ(20px) }
+.card-bottom { position: absolute; left: 28px; right: 28px; bottom: 24px; transform: translateZ(16px) }
 .card-meta { display: flex; align-items: center; gap: 10px }
 
 .feature-status {
@@ -747,29 +894,30 @@ button.heart.is-capped > .icon { opacity: 1 }
     color: var(--pink-dark);
     font-size: 21px;
     box-shadow: var(--shadow-sm);
-    transition: transform .3s ease, background .3s ease, color .3s ease;
+    transition: transform .3s ease, background .3s ease, color .3s ease, box-shadow .3s ease;
 }
 
 .feature-card:hover .feature-icon {
-    transform: scale(1.08) rotate(-4deg);
+    transform: translateZ(12px) scale(1.1) rotate(-5deg);
     background: var(--grad-rose-gold);
     color: #fff;
+    box-shadow: var(--glow-rose);
 }
 
 .card-top small { font: 600 10px var(--serif); letter-spacing: .16em; color: var(--gold) }
-.feature-card h3 { font-family: var(--serif); font-size: 25px; font-weight: 500; margin: 28px 0 10px; color: var(--ink); position: relative; z-index: 1 }
-.feature-card > p { font-size: 12px; line-height: 1.75; color: var(--muted); max-width: 248px; margin: 0; position: relative; z-index: 1 }
-.card-bottom { position: absolute; left: 28px; right: 28px; bottom: 24px }
+.feature-card h3 { font-family: var(--serif); font-size: 25px; font-weight: 500; margin: 28px 0 10px; color: var(--ink); position: relative; z-index: 3; transform: translateZ(24px) }
+.feature-card > p { font-size: 12px; line-height: 1.75; color: var(--muted); max-width: 248px; margin: 0; position: relative; z-index: 3; transform: translateZ(14px) }
 .card-bottom span { font-size: 10.5px; color: var(--muted) }
 .card-arrow { font-size: 18px; color: var(--pink-dark); transition: transform .25s ease }
 .feature-card:hover .card-arrow { transform: translateX(5px) }
 
-/* 最近的点点滴滴与心愿画廊 */
+/* 3D 画廊卡片：最近的点点滴滴与心愿 */
 .recent-moments { margin-top: 94px }
 .recent-moments .section-title { margin-bottom: 30px }
-.recent-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px }
+.recent-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; perspective: 1200px }
 
 .recent-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     border: 1px solid var(--line);
@@ -777,12 +925,29 @@ button.heart.is-capped > .icon { opacity: 1 }
     overflow: hidden;
     background: var(--glass-bg-strong);
     box-shadow: var(--shadow-sm);
-    transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease, border-color .35s ease;
+    transform-style: preserve-3d;
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px));
+    will-change: transform;
+    transition: box-shadow .35s ease, border-color .35s ease;
+}
+
+.recent-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .36), transparent 65%);
+    opacity: var(--glare, 0);
+    transition: opacity .3s ease;
+    pointer-events: none;
+    z-index: 3;
+}
+
+:root[data-theme="dark"] .recent-card::before {
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(244, 178, 198, .16), transparent 65%);
 }
 
 .recent-card:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 26px 56px rgba(96, 48, 76, .2);
     border-color: var(--gold-line);
 }
 
@@ -815,7 +980,7 @@ button.heart.is-capped > .icon { opacity: 1 }
     transition: transform .55s cubic-bezier(.22, 1, .36, 1);
 }
 
-.recent-card:hover .recent-cover img { transform: scale(1.06) }
+.recent-card:hover .recent-cover img { transform: scale(1.07) }
 .cover-placeholder { font-size: 34px; stroke-width: 1.4px; color: var(--pink); opacity: .55 }
 
 .wish-cover { position: relative; height: auto; aspect-ratio: 16 / 9 }
@@ -898,7 +1063,7 @@ button.heart.is-capped > .icon { opacity: 1 }
 .wish-card-action .icon { transition: transform .25s ease }
 .recent-wish-card:hover .wish-card-action .icon { transform: translateX(4px) }
 
-.recent-body { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 24px }
+.recent-body { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 24px; transform: translateZ(14px) }
 
 .recent-meta {
     display: flex;
@@ -920,7 +1085,7 @@ button.heart.is-capped > .icon { opacity: 1 }
 .recent-body strong { font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 1.5 }
 .recent-excerpt { font-size: 12px; line-height: 1.75; color: var(--muted) }
 
-/* 情书式今日恋爱小记 */
+/* 3D 悬浮情书式今日恋爱小记 */
 .daily-note {
     margin-top: 90px;
     padding: 58px clamp(24px, 5vw, 64px);
@@ -929,10 +1094,13 @@ button.heart.is-capped > .icon { opacity: 1 }
     border-radius: 30px;
     border: 1px solid transparent;
     background:
-        radial-gradient(circle at 50% 0%, rgba(235, 207, 160, .18), transparent 60%),
+        radial-gradient(380px circle at var(--mx, 50%) var(--my, 20%), rgba(235, 207, 160, .24), transparent 62%) padding-box,
         linear-gradient(var(--glass-bg-strong), var(--glass-bg)) padding-box,
         var(--grad-gilded-border) border-box;
     box-shadow: var(--shadow-md), var(--glass-highlight);
+    transform-style: preserve-3d;
+    transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px));
+    will-change: transform;
     overflow: hidden;
 }
 
@@ -942,40 +1110,50 @@ button.heart.is-capped > .icon { opacity: 1 }
     position: absolute;
     color: var(--gold);
     font-size: 12px;
-    opacity: .65;
+    opacity: .68;
+    transform: translateZ(16px);
 }
 
 .daily-note::before { top: 20px; left: 26px }
 .daily-note::after { bottom: 20px; right: 26px }
 
-.note-quote { font-size: 28px; color: var(--gold); opacity: .78; margin-bottom: 20px; stroke-width: 1.4px }
-.daily-note p { font-family: var(--serif); font-size: clamp(20px, 2.4vw, 25px); line-height: 1.9; margin: 0 auto; max-width: 720px; letter-spacing: .03em }
+.note-quote { font-size: 28px; color: var(--gold); opacity: .82; margin-bottom: 20px; stroke-width: 1.4px; transform: translateZ(24px) }
+.daily-note p { font-family: var(--serif); font-size: clamp(20px, 2.4vw, 25px); line-height: 1.9; margin: 0 auto; max-width: 720px; letter-spacing: .03em; transform: translateZ(18px) }
 .daily-note small {
     display: inline-block;
     color: var(--gold);
     font: 600 10px var(--sans);
     margin-top: 18px;
     letter-spacing: .24em;
+    transform: translateZ(12px);
 }
 
-/* 动画 */
+/* 3D 动画 */
 @keyframes orbit-spin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }
 @keyframes orbit-spin-rev { from { transform: rotate(360deg) } to { transform: rotate(0deg) } }
+@keyframes ring-orbit-a {
+    from { transform: rotateZ(0deg) }
+    to { transform: rotateZ(360deg) }
+}
+@keyframes ring-orbit-b {
+    from { transform: rotateY(28deg) rotateX(-16deg) rotateZ(360deg) }
+    to { transform: rotateY(28deg) rotateX(-16deg) rotateZ(0deg) }
+}
+@keyframes heart-orbit-3d {
+    from { transform: rotateX(68deg) rotateY(-12deg) rotateZ(0deg) }
+    to { transform: rotateX(68deg) rotateY(-12deg) rotateZ(360deg) }
+}
 @keyframes aurora-breathe {
     0% { opacity: .78; transform: scale(1) translateY(0) }
     100% { opacity: 1; transform: scale(1.06) translateY(-10px) }
 }
 @keyframes ribbon-dash { to { stroke-dashoffset: -120 } }
-@keyframes gentle-float {
-    0%, 100% { transform: translateY(0) }
-    50% { transform: translateY(-14px) }
+@keyframes gentle-float-3d {
+    0%, 100% { transform: translateY(0) rotateY(0deg) }
+    50% { transform: translateY(-16px) rotateY(22deg) }
 }
-@keyframes heart-halo {
-    0% { opacity: .62; transform: scale(.94) }
-    100% { opacity: 0; transform: scale(1.42) }
-}
-@keyframes pulse { 50% { transform: scale(1.1) } }
-@keyframes heart-tap { 0% { transform: scale(1) } 32% { transform: scale(1.28) } 100% { transform: scale(1) } }
+@keyframes pulse { 50% { transform: translateZ(16px) scale(1.1) } }
+@keyframes heart-tap { 0% { transform: translateZ(16px) scale(1) } 32% { transform: translateZ(24px) scale(1.3) } 100% { transform: translateZ(16px) scale(1) } }
 @keyframes count-bump {
     0%, 100% { color: var(--ink); text-shadow: none }
     45% { color: var(--pink-dark); text-shadow: 0 0 12px rgba(226, 109, 141, .42) }
@@ -1026,6 +1204,7 @@ button.heart.is-capped > .icon { opacity: 1 }
     .timer b { font-size: 14px }
     .timer span { font-size: 9px }
     .float, .hero-orbit-center { display: none }
+    .hero-3d-rings { top: 300px; width: 120vw; height: 120vw; opacity: .55 }
     .feature-grid, .recent-grid, .post-grid { grid-template-columns: 1fr }
     .feature-card { min-height: 218px }
     .feature-section { padding-top: 78px }
@@ -1035,7 +1214,7 @@ button.heart.is-capped > .icon { opacity: 1 }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .home-hero:before, .home-hero:after, .hero-aurora, .float, .couple-constellation path, .heart::before { animation: none }
+    .home-hero:before, .home-hero:after, .hero-aurora, .float, .couple-constellation path, .heart::before, .ring-3d-a, .ring-3d-b { animation: none }
     .heart > .icon, .heart.is-beating > .icon { animation: none }
     .heart-spark, .heart-ripple { display: none }
     .miss-count strong.is-bumped, .guest-count strong.is-bumped, .board-grid strong.is-bumped { animation: none }
