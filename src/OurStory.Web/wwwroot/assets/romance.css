@@ -1,0 +1,179 @@
+/* ==========================================================================
+   CC Our Story — 全站子页面浪漫鎏金统一增强层
+   覆盖：点点滴滴、心有灵犀、纪念日、花信如期、心意商城与登录页
+   ========================================================================== */
+
+/* 子页面柔和星河光晕顶部背景 */
+.content-page,
+.article-page,
+.affinity-page,
+.cycles-page {
+    background:
+        radial-gradient(ellipse 68% 36% at 18% 0%, rgba(246, 182, 198, .22), transparent 62%),
+        radial-gradient(ellipse 56% 32% at 84% 4%, rgba(235, 207, 160, .2), transparent 58%),
+        var(--paper);
+}
+
+:root[data-theme="dark"] .content-page,
+:root[data-theme="dark"] .article-page,
+:root[data-theme="dark"] .affinity-page,
+:root[data-theme="dark"] .cycles-page {
+    background:
+        radial-gradient(ellipse 68% 36% at 18% 0%, rgba(214, 92, 132, .18), transparent 62%),
+        radial-gradient(ellipse 56% 32% at 84% 4%, rgba(212, 166, 102, .12), transparent 58%),
+        var(--paper);
+}
+
+/* 纪念日页面统一星河玫瑰氛围 */
+.memory-page,
+.anniversary-detail-page {
+    background:
+        radial-gradient(ellipse 64% 34% at 14% 2%, rgba(244, 178, 196, .24), transparent 62%),
+        radial-gradient(ellipse 54% 30% at 88% 6%, rgba(235, 207, 160, .2), transparent 60%),
+        var(--paper) !important;
+}
+
+:root[data-theme="dark"] .memory-page,
+:root[data-theme="dark"] .anniversary-detail-page {
+    background:
+        radial-gradient(ellipse 64% 34% at 14% 2%, rgba(214, 92, 132, .2), transparent 62%),
+        radial-gradient(ellipse 54% 30% at 88% 6%, rgba(212, 166, 102, .12), transparent 60%),
+        var(--paper) !important;
+}
+
+/* 全站子页大标题鎏金衬线润色 */
+.page-heading h1,
+.affinity-hero h1,
+.memory-page-header h1,
+.article-page article > header h1 {
+    background: var(--grad-hero-title);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -.02em;
+}
+
+.page-heading > p,
+.affinity-hero > p,
+.memory-page-header p {
+    color: var(--gold);
+    letter-spacing: .28em;
+}
+
+/* 通用晶透卡片升级 */
+.post-card,
+.today-card,
+.history-card,
+.memory-today-panel,
+.shop-help {
+    border-color: var(--glass-border);
+    box-shadow: var(--shadow-sm), var(--glass-highlight);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease, border-color .3s ease;
+}
+
+.post-card:hover,
+.history-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold-line);
+    box-shadow: var(--shadow-md);
+}
+
+.today-card,
+.memory-today-panel {
+    border: 1px solid transparent;
+    background-origin: border-box;
+    box-shadow: var(--shadow-md), var(--glass-highlight), 0 0 42px rgba(226, 109, 141, .1);
+}
+
+/* 按钮浪漫鎏金升级 */
+.affinity-button,
+.shop-link:first-child {
+    background: var(--grad-rose-gold);
+    color: #fff;
+    box-shadow: var(--glow-rose);
+    transition: transform .25s ease, filter .25s ease, box-shadow .25s ease;
+}
+
+.affinity-button:hover,
+.shop-link:first-child:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+    box-shadow: 0 16px 38px rgba(198, 68, 106, .34);
+}
+
+/* 登录页星河玫瑰氛围重构 */
+body.auth-page {
+    background: var(--hero-bg);
+    position: relative;
+    overflow: hidden;
+}
+
+body.auth-page::before,
+body.auth-page::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body.auth-page::before {
+    width: 480px;
+    height: 480px;
+    border: 1px dashed rgba(226, 109, 141, .2);
+    left: -160px;
+    top: -120px;
+}
+
+body.auth-page::after {
+    width: 560px;
+    height: 560px;
+    border: 1px solid rgba(201, 155, 94, .2);
+    right: -200px;
+    bottom: -160px;
+}
+
+body.auth-page .auth-card {
+    border: 1px solid transparent;
+    border-radius: 32px;
+    background:
+        linear-gradient(var(--glass-bg-strong), var(--glass-bg)) padding-box,
+        var(--grad-gilded-border) border-box;
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: var(--shadow-lg), var(--glass-highlight), 0 0 60px rgba(226, 109, 141, .16);
+}
+
+body.auth-page .auth-mark {
+    background: var(--grad-rose-gold);
+    color: #fff;
+    box-shadow: var(--glow-rose);
+}
+
+body.auth-page .auth-eyebrow {
+    color: var(--gold);
+    letter-spacing: .28em;
+}
+
+body.auth-page .auth-card h1 {
+    background: var(--grad-hero-title);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+body.auth-page .auth-card button[type="submit"] {
+    background: var(--grad-rose-gold);
+    color: #fff;
+    border-radius: 999px;
+    box-shadow: var(--glow-rose);
+    transition: transform .25s ease, filter .25s ease;
+}
+
+body.auth-page .auth-card button[type="submit"]:hover {
+    background: var(--grad-rose-gold);
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+}

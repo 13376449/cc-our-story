@@ -26,12 +26,26 @@
 }
 <main id="main">
     <section class="home-hero">
+        <div class="hero-aurora" aria-hidden="true"></div>
+        <div class="hero-orbit-center" aria-hidden="true"></div>
         <div class="hero-content">
             <p class="kicker"><i></i> WELCOME TO OUR LITTLE WORLD <i></i></p>
             <h1>两个人的<span>小宇宙</span></h1>
             <p class="subtitle">@site.HomeSentence</p>
 
             <div class="couple">
+                <svg class="couple-constellation" viewBox="0 0 520 96" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="coupleRibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#df6b8b" stop-opacity="0.15" />
+                            <stop offset="50%" stop-color="#d4a464" stop-opacity="0.72" />
+                            <stop offset="100%" stop-color="#df6b8b" stop-opacity="0.15" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M 36 48 Q 260 4 484 48" />
+                    <path d="M 36 48 Q 260 92 484 48" />
+                </svg>
+
                 <article class="person person-left">
                     <partial name="_Avatar" model="@(new AvatarModel(site.BoyAvatar, "我", "avatar-boy"))" />
                     <div>
@@ -219,7 +233,7 @@
         <div class="daily-note">
             @Icon("quote", "note-quote")
             <p>@HtmlLines.WithBreaks(site.DailyNote, Encoder)</p>
-            <small>— 今日恋爱小记</small>
+            <small>— 今日恋爱小记 —</small>
         </div>
     </section>
 </main>

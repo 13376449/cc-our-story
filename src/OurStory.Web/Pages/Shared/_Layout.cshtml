@@ -13,12 +13,14 @@
         "assets/datefield.css",
         "assets/lightbox.css",
         "assets/pagination.css",
-        $"assets/{bundle}.css"
+        $"assets/{bundle}.css",
+        "assets/romance.css"
     };
 
     var scripts = new[] {
         "assets/core.js",
-        $"assets/{bundle}.js"
+        $"assets/{bundle}.js",
+        "assets/romance.js"
     };
 
     var pageTitle = ViewData["Title"] as string;
@@ -36,7 +38,7 @@
           data-theme-color="light">
 
     <meta name="theme-color"
-          content="#17151b"
+          content="#120e18"
           media="(prefers-color-scheme: dark)"
           data-theme-color="dark">
 
@@ -56,6 +58,10 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="@site.SiteTitle">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Noto+Serif+SC:wght@400;500;600&display=swap">
 
     @foreach (var style in styles)
     {
@@ -93,6 +99,7 @@
 
 <body>
 @Sprite()
+<canvas class="romance-canvas" id="romance-canvas" aria-hidden="true"></canvas>
 <a class="skip-link" href="#main">跳到主要内容</a>
 <header class="site-nav" id="site-nav">
     <div class="nav-inner">

@@ -1,93 +1,152 @@
 /* ==========================================================================
-   CC Our Story — 主题样式
-   1. 设计变量  2. 基础元素  3. 图标  4. 导航  5. 首页
-   6. 列表与文章  7. 点点滴滴  8. 留言  9. 页脚与浮层  10. 响应式
+   CC Our Story — 星河玫瑰 · 浪漫鎏金主题变量
+   Light: 晨曦玫瑰与香槟金  |  Dark: 午夜星河与玫瑰金
    ========================================================================== */
 
-/* 1. 设计变量 ------------------------------------------------------------ */
 :root {
-    --paper: #fffdfb;
+    --paper: #fffaf8;
     --surface: #ffffff;
-    --surface-soft: #fffaf9;
-    --surface-muted: #f5edf1;
-    --ink: #302d37;
-    --muted: #7b7584;
-    --faint: #aaa0ab;
-    --line: rgba(68, 55, 79, .11);
-    --line-strong: rgba(68, 55, 79, .17);
-    --pink: #df728d;
-    --pink-dark: #bb526e;
-    --pink-soft: #f8e6eb;
-    --pink-softer: #fbecf0;
+    --surface-soft: #fff6f4;
+    --surface-muted: #f7ebef;
+    --ink: #2c2432;
+    --muted: #766a7d;
+    --faint: #a899ab;
+    --line: rgba(140, 86, 114, .12);
+    --line-strong: rgba(140, 86, 114, .22);
+
+    /* 玫瑰与香槟金主色体系 */
+    --pink: #e26d8d;
+    --pink-dark: #bc4568;
+    --pink-soft: #fbe5ec;
+    --pink-softer: #fdf0f4;
+    --gold: #c99b5e;
+    --gold-light: #ebcfa0;
+    --gold-soft: rgba(201, 155, 94, .16);
+    --gold-line: rgba(201, 155, 94, .34);
+
+    /* 浪漫渐变 */
+    --grad-rose: linear-gradient(135deg, #f3a1b5 0%, #df6b8b 52%, #c14a6c 100%);
+    --grad-rose-gold: linear-gradient(135deg, #d96486 0%, #e6959e 46%, #cfa064 100%);
+    --grad-hero-title: linear-gradient(125deg, #b83d63 0%, #e06d8c 45%, #c9985a 100%);
+    --grad-gilded-border: linear-gradient(135deg, rgba(235, 162, 180, .55), rgba(235, 207, 160, .48), rgba(196, 168, 224, .45));
+
     --danger: #d0455c;
     --danger-strong: #b3374c;
     --danger-soft: #fdecef;
     --danger-ink: #ffffff;
-    --skeleton-sheen: rgba(255, 255, 255, .78);
-    --footer-bg: #35313a;
-    --footer-ink: #ffffff;
-    --shadow-sm: 0 8px 24px rgba(76, 58, 84, .07);
-    --shadow-md: 0 18px 45px rgba(79, 58, 85, .13);
-    --shadow-lg: 0 30px 80px rgba(45, 33, 49, .24);
-    --hero-bg: radial-gradient(circle at 14% 42%, rgba(243, 185, 193, .28), transparent 25%), radial-gradient(circle at 86% 22%, rgba(188, 172, 226, .3), transparent 27%), linear-gradient(145deg, #fffaf8, #f8f3fb 55%, #fff9f5);
-    --nav-bg: rgba(255, 255, 255, .72);
-    --scrim: rgba(40, 34, 43, .35);
-    --card-peach: #fae9e0;
-    --card-mint: #e7f2ec;
-    --card-blue: #e9eff8;
-    --card-rose: #f8e6eb;
-    --card-lilac: #eee9f7;
-    --card-gold: #f6efdb;
-    --card-ring: rgba(255, 255, 255, .6);
-    --card-chip: rgba(255, 255, 255, .72);
-    --scrollbar-track: #f6f0f2;
-    --scrollbar-thumb: #b7abb4;
-    --scrollbar-thumb-hover: #9d8f99;
-    --serif: Georgia, "Songti SC", "Source Han Serif SC", serif;
-    --sans: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", Arial, sans-serif;
+    --skeleton-sheen: rgba(255, 255, 255, .82);
+
+    /* 玻璃质感与阴影 */
+    --glass-bg: rgba(255, 252, 251, .74);
+    --glass-bg-strong: rgba(255, 252, 251, .86);
+    --glass-border: rgba(255, 255, 255, .78);
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, .88);
+    --glow-rose: 0 12px 36px rgba(226, 109, 141, .24);
+    --glow-gold: 0 10px 30px rgba(201, 155, 94, .18);
+
+    --footer-bg: linear-gradient(160deg, #2d2233 0%, #241b2a 55%, #1d1522 100%);
+    --footer-ink: #fdf7f9;
+    --shadow-sm: 0 10px 28px rgba(108, 64, 88, .08);
+    --shadow-md: 0 22px 54px rgba(108, 64, 88, .14);
+    --shadow-lg: 0 34px 90px rgba(58, 30, 48, .24);
+
+    --hero-bg:
+        radial-gradient(ellipse 68% 58% at 15% 24%, rgba(248, 183, 198, .42), transparent 62%),
+        radial-gradient(ellipse 62% 54% at 86% 18%, rgba(235, 203, 158, .34), transparent 60%),
+        radial-gradient(ellipse 56% 52% at 78% 82%, rgba(206, 184, 238, .36), transparent 62%),
+        radial-gradient(ellipse 54% 48% at 22% 86%, rgba(250, 212, 204, .34), transparent 60%),
+        linear-gradient(150deg, #fffaf7 0%, #fdf2f6 48%, #f8f2fc 100%);
+
+    --nav-bg: rgba(255, 251, 250, .74);
+    --scrim: rgba(34, 22, 34, .42);
+
+    /* 柔和宝石色调卡片 */
+    --card-peach: linear-gradient(145deg, #fff3ec 0%, #fce3d8 100%);
+    --card-mint: linear-gradient(145deg, #f1faf5 0%, #e1f1e9 100%);
+    --card-blue: linear-gradient(145deg, #f2f6fd 0%, #e4ecf9 100%);
+    --card-rose: linear-gradient(145deg, #fff0f4 0%, #fae0e8 100%);
+    --card-lilac: linear-gradient(145deg, #f7f3fd 0%, #ebe2f8 100%);
+    --card-gold: linear-gradient(145deg, #fdf8ec 0%, #f5e9ce 100%);
+
+    --card-ring: rgba(255, 255, 255, .72);
+    --card-chip: rgba(255, 255, 255, .76);
+    --scrollbar-track: #f8eff2;
+    --scrollbar-thumb: #ccaeb9;
+    --scrollbar-thumb-hover: #b88c9d;
+
+    --serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "Source Han Serif SC", Georgia, serif;
+    --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
 }
 
 :root[data-theme="dark"] {
-    --paper: #17151b;
-    --surface: #221f29;
-    --surface-soft: #1e1b24;
-    --surface-muted: #2a2632;
-    --ink: #eae6f0;
-    --muted: #a49cae;
-    --faint: #7d7488;
-    --line: rgba(255, 255, 255, .09);
-    --line-strong: rgba(255, 255, 255, .16);
-    --pink: #ef91a8;
-    --pink-dark: #f0a3b6;
-    --pink-soft: #3a2630;
-    --pink-softer: #33222b;
+    --paper: #120e18;
+    --surface: #1c1625;
+    --surface-soft: #181220;
+    --surface-muted: #261e31;
+    --ink: #f4edf6;
+    --muted: #b4a5be;
+    --faint: #847592;
+    --line: rgba(244, 198, 216, .11);
+    --line-strong: rgba(244, 198, 216, .22);
+
+    --pink: #f493ad;
+    --pink-dark: #f7adc0;
+    --pink-soft: rgba(244, 147, 173, .16);
+    --pink-softer: rgba(244, 147, 173, .1);
+    --gold: #e4be83;
+    --gold-light: #f3d7a6;
+    --gold-soft: rgba(228, 190, 131, .16);
+    --gold-line: rgba(228, 190, 131, .34);
+
+    --grad-rose: linear-gradient(135deg, #f8afc2 0%, #e57797 52%, #b84a70 100%);
+    --grad-rose-gold: linear-gradient(135deg, #f7a6bc 0%, #f0c29e 52%, #e4be83 100%);
+    --grad-hero-title: linear-gradient(125deg, #ffbfd0 0%, #f492ae 48%, #f1d098 100%);
+    --grad-gilded-border: linear-gradient(135deg, rgba(244, 147, 173, .45), rgba(228, 190, 131, .42), rgba(164, 134, 226, .42));
+
     --danger: #f07386;
     --danger-strong: #ff93a3;
     --danger-soft: #3b2027;
     --danger-ink: #24141a;
-    --skeleton-sheen: rgba(255, 255, 255, .07);
-    --footer-bg: #100e14;
-    --footer-ink: #ece8f0;
-    --shadow-sm: 0 8px 24px rgba(0, 0, 0, .3);
-    --shadow-md: 0 18px 45px rgba(0, 0, 0, .42);
-    --shadow-lg: 0 30px 80px rgba(0, 0, 0, .6);
-    --hero-bg: radial-gradient(circle at 14% 42%, rgba(196, 96, 124, .2), transparent 28%), radial-gradient(circle at 86% 22%, rgba(120, 100, 178, .22), transparent 30%), linear-gradient(145deg, #191720, #1d1a24 55%, #171419);
-    --nav-bg: rgba(30, 27, 36, .74);
-    --scrim: rgba(8, 6, 11, .6);
-    --card-peach: #382b25;
-    --card-mint: #21302a;
-    --card-blue: #232a37;
-    --card-rose: #382531;
-    --card-lilac: #2b2639;
-    --card-gold: #35301f;
-    --card-ring: rgba(255, 255, 255, .07);
-    --card-chip: rgba(255, 255, 255, .07);
-    --scrollbar-track: #17151b;
-    --scrollbar-thumb: #6f6976;
-    --scrollbar-thumb-hover: #918997;
+    --skeleton-sheen: rgba(255, 255, 255, .08);
+
+    --glass-bg: rgba(28, 22, 37, .68);
+    --glass-bg-strong: rgba(31, 24, 42, .84);
+    --glass-border: rgba(247, 196, 214, .16);
+    --glass-highlight: inset 0 1px 0 rgba(255, 232, 240, .14);
+    --glow-rose: 0 14px 40px rgba(244, 147, 173, .26);
+    --glow-gold: 0 12px 34px rgba(228, 190, 131, .2);
+
+    --footer-bg: linear-gradient(160deg, #0e0a14 0%, #140f1c 55%, #0c0911 100%);
+    --footer-ink: #f4edf6;
+    --shadow-sm: 0 10px 28px rgba(0, 0, 0, .34);
+    --shadow-md: 0 22px 54px rgba(0, 0, 0, .48);
+    --shadow-lg: 0 34px 90px rgba(0, 0, 0, .68);
+
+    --hero-bg:
+        radial-gradient(ellipse 66% 56% at 14% 26%, rgba(214, 92, 132, .26), transparent 62%),
+        radial-gradient(ellipse 60% 52% at 86% 20%, rgba(212, 166, 102, .18), transparent 60%),
+        radial-gradient(ellipse 62% 58% at 78% 84%, rgba(132, 98, 206, .24), transparent 64%),
+        radial-gradient(ellipse 50% 46% at 22% 84%, rgba(186, 86, 136, .18), transparent 60%),
+        linear-gradient(150deg, #140f1d 0%, #1c1428 50%, #130e19 100%);
+
+    --nav-bg: rgba(25, 19, 34, .72);
+    --scrim: rgba(7, 4, 11, .68);
+
+    --card-peach: linear-gradient(145deg, #2d2022 0%, #3a2726 100%);
+    --card-mint: linear-gradient(145deg, #1a2826 0%, #20332e 100%);
+    --card-blue: linear-gradient(145deg, #1d2334 0%, #242d42 100%);
+    --card-rose: linear-gradient(145deg, #2e1d2b 0%, #3d2434 100%);
+    --card-lilac: linear-gradient(145deg, #241e35 0%, #2f2645 100%);
+    --card-gold: linear-gradient(145deg, #2b251c 0%, #393020 100%);
+
+    --card-ring: rgba(247, 196, 214, .12);
+    --card-chip: rgba(255, 255, 255, .08);
+    --scrollbar-track: #140f1b;
+    --scrollbar-thumb: #594b66;
+    --scrollbar-thumb-hover: #7c688d;
 }
 
-/* 全站滚动条：视口和后台独立滚动区域使用同一套外观。 */
+/* 全站滚动条 */
 *::-webkit-scrollbar { width: 10px; height: 10px }
 *::-webkit-scrollbar-track { background: var(--scrollbar-track) }
 
